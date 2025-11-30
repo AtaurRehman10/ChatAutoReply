@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Reply</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>⚡ Auto Reply</h1>
+      <div class="status" id="status">
+        <span class="status-dot"></span>
+        <span class="status-text">OFF</span>
+      </div>
+    </div>
+
+    <!-- Connection Status -->
+    <div class="connection" id="connection">
+      <span class="conn-dot"></span>
+      <span class="conn-text">Checking connection...</span>
+    </div>
+
+    <!-- Main Toggle -->
+    <button class="toggle-btn" id="toggleBtn">
+      <span class="toggle-icon">▶</span>
+      <span class="toggle-text">Enable Monitoring</span>
+    </button>
+
+    <!-- Settings -->
+    <div class="section">
+      <h2>Settings</h2>
+      
+      <div class="field">
+        <label>Reply Message</label>
+        <input type="text" id="replyMessage" placeholder="Extension:1234">
+      </div>
+
+      <div class="field">
+        <label>Check Interval (ms)</label>
+        <input type="number" id="checkInterval" min="500" max="5000" value="1000">
+      </div>
+
+      <div class="field">
+        <label>Cooldown (seconds)</label>
+        <input type="number" id="cooldown" min="5" max="300" value="30">
+      </div>
+
+      <div class="field checkbox">
+        <label>
+          <input type="checkbox" id="safeMode" checked>
+          <span class="checkmark"></span>
+          Safe Mode (manual send)
+        </label>
+      </div>
+    </div>
+
+    <!-- Triggers -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Triggers</h2>
+        <button class="add-btn" id="addTriggerBtn">+ Add</button>
+      </div>
+      <div class="list" id="triggerList"></div>
+      <div class="add-form" id="triggerForm">
+        <input type="text" id="newTrigger" placeholder="Enter trigger phrase">
+        <div class="form-buttons">
+          <button class="btn-cancel" id="cancelTrigger">Cancel</button>
+          <button class="btn-save" id="saveTrigger">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button class="btn-secondary" id="testBtn">🔍 Test</button>
+      <button class="btn-secondary" id="clearBtn">🗑️ Clear</button>
+      <button class="btn-primary" id="saveBtn">💾 Save</button>
+    </div>
+
+    <!-- Debug Output -->
+    <div class="debug" id="debug"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
